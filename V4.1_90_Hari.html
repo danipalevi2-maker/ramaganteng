@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V4.1 — 90 Hari</title>
+<style>
+:root{--bg:#0f1115;--card:#191c22;--muted:#9da3ae;--text:#f4f5f7;--line:#2a2e36;--accent:#7dd3fc;--danger:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 16px 10px;position:sticky;top:0;background:#0f1115ee;backdrop-filter:blur(12px);z-index:3}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;padding:10px 12px;overflow:auto;position:sticky;top:74px;background:var(--bg);z-index:2}
+nav button,.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 13px;border-radius:12px;white-space:nowrap}
+nav button.active{border-color:var(--accent);color:var(--accent)}
+main{max-width:760px;margin:auto;padding:8px 12px 50px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:13px;border:1px solid var(--line);border-radius:13px}.stat b{font-size:20px}.muted{color:var(--muted);font-size:13px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.row+.row{margin-top:10px}
+input,select,textarea{width:100%;background:#101218;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:5px}
+label{font-size:13px;color:var(--muted);display:block;margin-top:10px}
+.check{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.check input{width:auto;margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.primary{background:var(--accent);color:#071018;border-color:var(--accent)}
+.danger{color:var(--danger)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left}
+.hidden{display:none}.pill{padding:4px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted)}
+small{color:var(--muted)}h2{font-size:18px;margin:4px 0 12px}
+</style>
+</head>
+<body>
+<header><h1>🔥 V4.1 — 90 Hari</h1><div class="sub">PPL • Running • Recovery • Disiplin • Keuangan</div></header>
+<nav>
+<button class="active" data-tab="home">Hari Ini</button><button data-tab="training">Latihan</button><button data-tab="money">Keuangan</button><button data-tab="progress">Progress</button><button data-tab="backup">Data</button>
+</nav>
+<main>
+<section id="home">
+<div class="card"><div class="row"><div><div class="muted">PROGRESS</div><h2 id="dayTitle">Day 1 / 90</h2></div><span class="pill" id="shiftPill">Pagi 1</span></div>
+<label>Tanggal</label><input type="date" id="date">
+<label>Kondisi</label><select id="condition"><option>Fit</option><option>Capek</option><option>Hancur</option><option>Lembur</option></select>
+<div class="actions"><button class="btn primary" id="saveDay">Simpan Hari Ini</button><button class="btn" id="nextDay">Tandai selesai & lanjut</button></div></div>
+<div class="grid">
+<div class="stat"><div class="muted">Hari</div><b id="dayStat">1/90</b></div><div class="stat"><div class="muted">Saldo</div><b id="balance">Rp0</b></div>
+</div>
+<div class="card"><h2>Checklist hari ini</h2><div id="checks"></div></div>
+<div class="card"><h2>Catatan</h2><textarea id="note" rows="4" placeholder="Energi, makan, latihan, kerja, atau apa pun yang perlu dicatat..."></textarea></div>
+</section>
+
+<section id="training" class="hidden">
+<div class="card">
+  <div class="row"><div><div class="muted">LATIHAN DAY INI</div><h2 id="workoutTitle">Push</h2></div><span class="pill" id="workoutShift"></span></div>
+  <p class="muted">Beban adalah starting load. Naikkan hanya jika teknik bagus dan target reps sudah tercapai. Rest boleh lebih panjang jika belum pulih.</p>
+</div>
+<div class="card"><h2>🏋️ Daftar latihan</h2><div id="exerciseList"></div></div>
+<div class="card"><h2>🏃 Running & recovery</h2>
+  <div class="check"><input type="checkbox" data-train="warmup"> Warm-up 5–10 menit</div>
+  <div class="check"><input type="checkbox" data-train="cooldown"> Cool-down</div>
+  <div class="check"><input type="checkbox" data-run="easy"> Easy run</div>
+  <div class="check"><input type="checkbox" data-run="interval"> Interval</div>
+  <div class="check"><input type="checkbox" data-run="long"> Long run</div>
+  <div class="check"><input type="checkbox" data-train="sport"> Renang / badminton mingguan</div>
+</div>
+<div class="card"><h2>⏱️ Aturan rest</h2>
+<p class="muted">Compound/berat: 90–180 detik — bench, OHP, squat, RDL, row, pull-up.</p>
+<p class="muted">Aksesori: 45–90 detik — lateral raise, shrug, curl, hammer curl, push-up, band pushdown.</p>
+</div>
+</section>
+
+<section id="money" class="hidden">
+<div class="card"><h2>💰 Buku Keuangan</h2>
+<label>Saldo awal</label><input type="number" id="opening" placeholder="1293956">
+<div class="grid"><div><label>Pemasukan</label><input type="number" id="income" placeholder="0"></div><div><label>Pengeluaran</label><input type="number" id="expense" placeholder="0"></div></div>
+<label>Catatan transaksi</label><input id="moneyNote" placeholder="contoh: gaji / bensin / makan">
+<div class="actions"><button class="btn primary" id="addIncome">+ Pemasukan</button><button class="btn" id="addExpense">− Pengeluaran</button></div>
+</div>
+<div class="grid"><div class="stat"><div class="muted">Saldo berjalan</div><b id="moneyBalance">Rp0</b></div><div class="stat"><div class="muted">Transaksi</div><b id="txCount">0</b></div></div>
+<div class="card"><h2>Riwayat</h2><div style="overflow:auto"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Nominal</th><th>Catatan</th></tr></thead><tbody id="txTable"></tbody></table></div></div>
+</section>
+
+<section id="progress" class="hidden">
+<div class="card"><h2>📈 Progress 90 Hari</h2><div class="grid"><div class="stat"><div class="muted">Selesai</div><b id="doneDays">0</b></div><div class="stat"><div class="muted">Checklist</div><b id="checkCount">0</b></div></div><div class="actions"><button class="btn" id="prevDay">← Hari sebelumnya</button><button class="btn" id="jumpToday">Ke hari aktif</button></div></div>
+<div class="card"><h2>Catatan hari aktif</h2><p id="progressNote" class="muted">Belum ada catatan.</p></div>
+</section>
+
+<section id="backup" class="hidden">
+<div class="card"><h2>💾 Data</h2><p class="muted">Semua data disimpan di perangkat ini. Export sebelum ganti browser/perangkat.</p>
+<div class="actions"><button class="btn primary" id="export">Export backup</button><button class="btn" id="importBtn">Import backup</button><input type="file" id="importFile" accept=".json" class="hidden"></div>
+<p class="danger muted">Reset hanya menghapus data V4.1 di perangkat ini.</p><button class="btn" id="reset">Reset semua data</button></div>
+</section>
+</main>
+<script>
+const KEY="v41_90day_data";
+const defaults={day:1,opening:1293956,tx:[],days:{},checks:{},training:{},date:""};
+let data=JSON.parse(localStorage.getItem(KEY)||"null")||defaults;
+data={...defaults,...data,days:data.days||{},checks:data.checks||{},training:data.training||{},tx:data.tx||[]};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function rp(n){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n||0)}
+function shift(){return ["Pagi 1","Pagi 2","Malam 1","Malam 2","Libur"][(data.day-1)%5]}
+function currentKey(){return String(data.day)}
+
+const routines={
+Push:[
+["Bench Press","4×6–10","20 kg","90–180 dtk"],
+["Standing OHP","4×8–10","20 kg","90–180 dtk"],
+["Incline Push-up","3×10–15","Bodyweight","45–90 dtk"],
+["Lateral Raise","4×8–12","±5 kg","45–90 dtk"],
+["Close-Grip Push-up","4×10–15","Bodyweight","45–90 dtk"],
+["Band Pushdown","3×15–20","Band","45–90 dtk"]],
+Pull:[
+["Pull-up / Band-Assisted Pull-up","4×semampunya","Bodyweight / band","90–180 dtk"],
+["Barbell Row","4×8–12","14 kg","90–180 dtk"],
+["1-Arm Dumbbell Row","3×8–12","11 kg","90–180 dtk"],
+["Barbell Shrug","3×10–15","14 kg","45–90 dtk"],
+["Dumbbell Curl","3×8–12","5 kg","45–90 dtk"],
+["Hammer Curl","3×8–12","5 kg","45–90 dtk"]],
+Legs:[
+["Back Squat","4×8–12","20 kg","90–180 dtk"],
+["Romanian Deadlift","4×8–12","20 kg","90–180 dtk"],
+["Bulgarian Split Squat","3×8–12/kaki","Bodyweight","90–180 dtk"],
+["Calf Raise","4×12–20","20 kg","45–90 dtk"],
+["Core / Abs","3 set","Bodyweight","45–90 dtk"]]
+};
+function workoutType(){
+ const m=(data.day-1)%5;
+ return m===0||m===4 ? (m===4?"Rest":"Push") : m===1?"Pull":m===2?"Legs":"Rest";
+}
+function renderWorkout(){
+ const type=workoutType(), key=currentKey(), saved=data.training?.[key]||{};
+ $("#workoutTitle").textContent=type==="Rest"?"Rest / Recovery":type;
+ $("#workoutShift").textContent=shift();
+ const list=routines[type]||[];
+ if(!list.length){
+   $("#exerciseList").innerHTML=`<div class="card" style="margin:0"><b>Recovery Day</b><p class="muted">Jalan santai, mobility, stretching ringan, atau easy run bila tubuh terasa pulih. Jangan memaksakan latihan berat.</p></div>`;
+ }else{
+   $("#exerciseList").innerHTML=list.map((e,i)=>{
+     const a=saved[i]||{};
+     return `<div class="card" style="margin:10px 0">
+       <div class="row"><b>${e[0]}</b><span class="pill">${e[1]}</span></div>
+       <div class="muted" style="margin-top:6px">Starting load: <b>${e[2]}</b> • Rest: ${e[3]}</div>
+       <div class="grid">
+         <div><label>☑ Selesai</label><input type="checkbox" data-ex="${i}" ${a.done?"checked":""}></div>
+         <div><label>Beban aktual</label><input data-weight="${i}" value="${a.weight??e[2]}"></div>
+       </div>
+       <label>Reps aktual / catatan</label><input data-note="${i}" value="${a.note??""}" placeholder="contoh: 10,10,9,8 / teknik bagus">
+     </div>`;
+   }).join("");
+ }
+ $$("[data-ex]").forEach(x=>x.onchange=()=>{data.training??={};data.training[key]??={};data.training[key][x.dataset.ex]={...(data.training[key][x.dataset.ex]||{}),done:x.checked};save()});
+ $$("[data-weight]").forEach(x=>x.onchange=()=>{data.training??={};data.training[key]??={};data.training[key][x.dataset.weight]={...(data.training[key][x.dataset.weight]||{}),weight:x.value};save()});
+ $$("[data-note]").forEach(x=>x.onchange=()=>{data.training??={};data.training[key]??={};data.training[key][x.dataset.note]={...(data.training[key][x.dataset.note]||{}),note:x.value};save()});
+ $$("[data-train],[data-run]").forEach(x=>x.onchange=()=>{data.training??={};data.training[key]??={};data.training[key][x.dataset.train||x.dataset.run]=x.checked;save()});
+}
+function render(){
+ $("#dayTitle").textContent=`Day ${data.day} / 90`;
+ renderWorkout();$("#dayStat").textContent=`${data.day}/90`;$("#shiftPill").textContent=shift();
+ $("#date").value=data.date||new Date().toISOString().slice(0,10); $("#condition").value=data.days[currentKey()]?.condition||"Fit"; $("#note").value=data.days[currentKey()]?.note||"";
+ const checks=data.checks[currentKey()]||{}; const names=["Minum cukup","Makan teratur","Protein","Gerak/latihan","Catat pengeluaran","Tidur/recovery"];
+ $("#checks").innerHTML=names.map((n,i)=>`<div class="check"><input type="checkbox" data-home="${i}" ${checks[i]?"checked":""}> ${n}</div>`).join("");
+ $$("[data-home]").forEach(x=>x.onchange=()=>{data.checks[currentKey()]??={};data.checks[currentKey()][x.dataset.home]=x.checked;save()});
+ const bal=Number(data.opening||0)+data.tx.reduce((s,t)=>s+(t.type==="in"?t.amount:-t.amount),0);
+ $("#balance").textContent=rp(bal);$("#moneyBalance").textContent=rp(bal);$("#opening").value=data.opening;
+ $("#txCount").textContent=data.tx.length;
+ $("#txTable").innerHTML=data.tx.slice().reverse().map(t=>`<tr><td>${t.date}</td><td>${t.type==="in"?"Masuk":"Keluar"}</td><td>${rp(t.amount)}</td><td>${t.note||"-"}</td></tr>`).join("")||`<tr><td colspan="4">Belum ada transaksi.</td></tr>`;
+ const done=Object.keys(data.days).filter(k=>data.days[k].done).length;
+ $("#doneDays").textContent=done; $("#checkCount").textContent=Object.values(data.checks).reduce((a,o)=>a+Object.values(o).filter(Boolean).length,0);
+ $("#progressNote").textContent=data.days[currentKey()]?.note||"Belum ada catatan.";
+}
+$$("nav button").forEach(b=>b.onclick=()=>{$$("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");["home","training","money","progress","backup"].forEach(x=>$("#"+x).classList.add("hidden"));$("#"+b.dataset.tab).classList.remove("hidden")});
+$("#saveDay").onclick=()=>{data.date=$("#date").value;data.days[currentKey()]={...(data.days[currentKey()]||{}),condition:$("#condition").value,note:$("#note").value};save()};
+$("#nextDay").onclick=()=>{data.date=$("#date").value;data.days[currentKey()]={...(data.days[currentKey()]||{}),condition:$("#condition").value,note:$("#note").value,done:true};if(data.day<90)data.day++;save()};
+$("#prevDay").onclick=()=>{if(data.day>1){data.day--;save()}};
+$("#jumpToday").onclick=()=>{location.reload()};
+$("#opening").onchange=e=>{data.opening=Number(e.target.value||0);save()};
+function add(type){const amount=Number(type==="in"?$("#income").value:$("#expense").value);if(!amount)return alert("Masukkan nominal.");data.tx.push({date:$("#date").value||new Date().toISOString().slice(0,10),type,amount,note:$("#moneyNote").value});$("#income").value="";$("#expense").value="";$("#moneyNote").value="";save()}
+$("#addIncome").onclick=()=>add("in");$("#addExpense").onclick=()=>add("out");
+
+$("#export").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="V4.1-90-hari-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("#importBtn").onclick=()=>$("#importFile").click();
+$("#importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();alert("Backup berhasil diimport.")}catch{alert("File backup tidak valid.")}};r.readAsText(f)};
+$("#reset").onclick=()=>{if(confirm("Yakin hapus semua data V4.1?")){localStorage.removeItem(KEY);location.reload()}};
+render();
+</script>
+</body>
+</html>
